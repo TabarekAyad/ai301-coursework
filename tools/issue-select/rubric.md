@@ -35,10 +35,14 @@ will fail eval issues designed around that family.
 | Check | Evidence | Pass condition | Weight |
 |---|---|---|---|
 | repo-liveness | "archived:" field and "last 5 default-branch commits" under Repo facts | repo is not archived AND at least 1 of the 5 most recent default-branch commits was authored by a human (non-`[bot]` username) within 365 days of the capture date | required |
-| scope-bounded | issue body and comment thread | issue describes a single, bounded task: not a tracking list or umbrella explicitly calling for separate sub-issues, not a feature with unresolved design debate (no maintainer-accepted direction after 2 or more abandoned PRs or 2 or more years of inconclusive discussion), and not a pure support or usage question; a terse body does not fail this check if the issue carries a good-first-issue label or was opened by a maintainer or collaborator; numbered implementation notes or a list of files within one deliverable do not make an issue an umbrella | required |
+| scope-feasible | issue body: the work it asks for | issue describes one identifiable piece of work someone could start: a behavior, a gap, or a task to point at. It fails only when there is no single piece of work: a codebase-wide checklist, an “improve X everywhere” request, or a container issue tracking many sub-tasks. An open design edge, an “etc.”, or several files involved never fails this check; that raises the difficulty note instead. | required |
 | unclaimed | "assignees:" and "linked PRs:" under Repo facts, plus any claim comments in the Comments section | no current assignee AND no open linked PRs; stale claims (claim comment with no maintainer acknowledgment, or claims auto-expired by a bot with no current follow-up and no open linked PR) do not block | required |
 | ai-policy | "contribution policy" under Repo facts | no outright ban on AI-generated or AI-assisted contributions; conditions such as disclosure, personal understanding, testing, or human review are not bans and pass; silence passes | required |
 
 ## Verdict rule
 
 Accept if every required check passes. Reject if any required check fails. If a check grade is unclear (evidence genuinely absent), treat it as fail: a first issue you cannot verify is not a first issue to take.
+
+## Difficulty note
+
+For each accepted candidate, include a one-line difficulty note in the read-out summary. Use **straightforward** when the issue names the change location and the work is bounded; **moderate** when the location must be found or several files are involved; and **ambitious** when an open design edge or unfamiliar subsystem needs to be raised with the maintainer early. This note informs the chooser and never changes the verdict; omit it in eval mode.

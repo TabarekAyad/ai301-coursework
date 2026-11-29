@@ -1,4 +1,4 @@
-# Contribution: [Issue Title]
+# Contribution: Transcription API (/v1/audio/transcriptions) for whisper
 
 Path: `beat-2-contribution/contribution-story.md`
 
@@ -8,10 +8,9 @@ format criteria grade exactly that. Your course repo link is the whole submissio
 files and no evidence uploads are part of Assignment 5.
 
 **Contribution Number:** [1]
-**Student:** [Student name]
-**GitHub Username:** [your GitHub username, exactly as it appears on your profile - no @, no
-profile URL. Your comments upstream are identified by this name.]
-**Issue:** [GitHub issue link]
+**Student:** Tabarek Ayad
+**GitHub Username:** TabarekAyad
+**Issue:** https://github.com/vllm-project/production-stack/issues/410
 **Pull Request:** [GitHub PR link, once opened]
 
 One repository, built across units 5 to 8, telling the whole story of your real
@@ -79,24 +78,16 @@ drafted, what you did with the draft.]
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs in your own words: how you searched, what your scan
-surfaced, what your scout's verdict said, why this issue fits your
-profile, and what you hope to learn. If your scout's verdict on it
-was reject and you chose it anyway, say so here and say why; choosing
-against your own tool silently is what loses points. Close with an
-honest read of the tool itself: where the scout fell short on a real
-wild search and what you changed or would change, or what convinced
-you it held up. **Record the link to your claim comment in this section too.**
-Not claimed yet? Write `claim pending` and today's date where the link goes,
-and add the link the moment your claim lands.]
+My issue-scout search surfaced five rejects, including issues with open pull requests, an empty placeholder, and a long-running design debate, so that scan did not give me a claimable pick. I then directly graded three candidates: production-stack #410, production-stack #667, and aibrix #3100. The scout accepted #410 and rejected #667 because active work made its claim status unclear, and #3100 because it was an umbrella call for testing. Issue #410 asks for one POST transcription route in `main_router.py` that proxies to vLLM with httpx. My scout's read-out called it **moderate** difficulty, an inference based on the FastAPI route and async proxy; the grading JSON itself did not contain a difficulty label. The scout also treated two 2025 claim comments as stale because there was no maintainer acknowledgment or linked PR, so I will verify the current claim status before starting work.
+
+I chose this issue because it is a concrete Python/FastAPI task in an actively maintained AI serving project, and the maintainer marked it good first issue. It fits my interest in backend work and builds on the API and documentation work I have already done; I want to learn how an upload endpoint and asynchronous HTTP proxy fit into a serving stack, and how to validate that behavior end to end. The scout was useful for making its evidence visible, but the first wild scan found no viable issue and its old scope check treated open design edges as rejection reasons. The Unit 6 patch changes scope into a floor for whether an issue is one identifiable piece of work, then reports open edges as difficulty instead. The direct grading also inferred moderate difficulty without actually printing that note, and its “stale claim” judgment is a point I need to recheck on GitHub. **Claim comment link:** claim pending — 2026-11-28.
 
 **Toolkit**
 
-- Tool: issue-scout (your scout: your search strategy, your rubric),
-  and how you used it
-- What it produced: [the scan and its verdict on this issue, described]
-- Difficulties: [where it fell short, or "none met" if none did]
-- What changed: [what you patched or would update, or "nothing"]
+- Tool: issue-scout, using my configured search strategy and rubric; I ran a wild search, then directly graded three candidate URLs.
+- What it produced: the search returned five rejects. Direct grading accepted production-stack #410, rejected #667 for unclear active claim signals, and rejected aibrix #3100 as an umbrella. The summary called #410 moderate difficulty, inferred from the route and async proxy; the JSON verdict did not include a difficulty note.
+- Difficulties: the search produced no claimable result, the earlier `scope-bounded` check was too strict about open edges, and the tool inferred a difficulty label without emitting it in the structured result. The stale-claim assessment for #410 also needs a fresh check before work begins.
+- What changed: on 2026-11-28 I applied the Unit 6 scope patch in `tools/issue-select/rubric.md`: replaced `scope-bounded` with `scope-feasible`, so only work without one identifiable piece fails; open edges, “etc.”, and multi-file work now affect the difficulty note, not the verdict. I added the required difficulty-note guidance and recorded the distinction here. I would also make the read-out clearly label inferred difficulty and recheck claim evidence at claim time.
 
 ---
 
