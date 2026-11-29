@@ -103,26 +103,26 @@ Honest assessment of the scout: it needed three scans and a rubric patch to find
 
 **Problem Description**
 
-[In your own words, what is broken or missing?]
+The Metabase connector exists in Nimbus, but the docs site has no Metabase connector page. Users cannot find its authentication requirements, Vault keys, or available tools in the connector documentation.
 
 **Expected Behavior**
 
-[What should happen?]
+The docs site should include a Metabase page following the existing connector-page format, with setup, authentication, Vault keys, indexed items, and read-tool details.
 
 **Current Behavior**
 
-[What actually happens?]
+At the pre-fix commit, `packages/docs/src/content/docs/connectors/` contains 33 `.mdx` pages, and `metabase.mdx` is absent.
 
 **Affected Components**
 
-[Which parts of the codebase are involved?]
+The missing page is in `packages/docs/src/content/docs/connectors/`; its source facts come from `nimbus-mcp-servers/connectors/metabase/src/tools.ts`, `nimbus-mcp-servers/connectors/metabase/nimbus.extension.json`, and Nimbus's `packages/gateway/src/connectors/connector-secrets-manifest.ts`.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: repro-check plus direct source and directory inspection
+- What it produced: A clean pre-fix reproduction showing 33 connector pages with no `metabase.mdx`, and a trace of the three Metabase tools and two Vault keys.
+- Difficulties: The connector implementation spans an external source repository and the main Nimbus repository, so I had to verify facts across both.
+- What changed: Chose a docs-only connector-page fix and documented the source files as the evidence for implementation details.
 
 ---
 
@@ -130,31 +130,53 @@ Honest assessment of the scout: it needed three scans and a rubric patch to find
 
 **Environment Setup**
 
-[What a stranger would need to stand this up: your operating system,
-the relevant versions (language, runtime, package manager, the project
-itself), and how you set the project up. Then the challenges you faced
-and how you solved them, or that none came up.]
+- OS: Windows 11 Home 10.0.26300
+- Bun: 1.4.5 (`bun --version`)
+- Node: 24.19.0 (`node --version`) — meets the issue's Node >= 22.12 requirement
+- Repo: nimbus-agent/Nimbus, pre-fix commit `16446203e` (detached HEAD in a fresh temporary clone)
+
+No setup challenges; a single clone and one checkout sufficed. The clone uses a unique GUID suffix so it cannot conflict with any existing Nimbus checkout on the machine.
 
 **Steps to Reproduce**
 
-1. [Step 1]
-2. [Step 2]
-3. [Observed result]
+1. Create a fresh temporary clone pinned to the pre-fix commit:
+   ```powershell
+   $repro = Join-Path $env:TEMP ("Nimbus-1272-repro-" + [guid]::NewGuid().ToString("N"))
+   git clone https://github.com/nimbus-agent/Nimbus.git $repro
+   git -C $repro checkout 16446203e
+   Set-Location $repro
+   ```
+2. Confirm the checkout is at the pre-fix commit:
+   ```powershell
+   git rev-parse --short HEAD
+   # Output: 16446203e
+   ```
+3. Check whether `metabase.mdx` exists:
+   ```powershell
+   Test-Path .\packages\docs\src\content\docs\connectors\metabase.mdx
+   # Output: False
+   ```
+4. List all connector pages to confirm the page is absent:
+   ```powershell
+   Get-ChildItem .\packages\docs\src\content\docs\connectors\*.mdx |
+     Select-Object -ExpandProperty Name
+   ```
+   Observed result: 33 `.mdx` files, no `metabase.mdx`.
+
+Do not switch to `main` after this — `main` includes the fix commit and would show the file present.
 
 **Reproduction Evidence**
 
-- **Commit showing reproduction:** [link to commit in your fork]
-- **Screenshots/logs:** [if applicable]
-- **My findings:** [what you discovered during reproduction; an
-  honest, evidenced cannot-reproduce that led you to re-pick or ask
-  the maintainer belongs here and costs you nothing]
+- **Commit showing reproduction:** none — the repro uses a temporary clone; no fork commit was made
+- **Screenshots/logs:** Directory listing at `16446203e` (33 connector pages, `metabase.mdx` absent; `Test-Path` returns `False`). As separate historical evidence: `git log --all --oneline --diff-filter=A -- packages/docs/src/content/docs/connectors/metabase.mdx` returns `d145db389 docs(connectors): add Metabase connector page`, confirming the file was added after the pre-fix HEAD.
+- **My findings:** At `16446203e`, `metabase.mdx` is absent from `packages/docs/src/content/docs/connectors/`. The connector exists in `nimbus-mcp-servers` with three read-only tools and two Vault keys; the docs page had simply never been written. The pre-fix build page count (74) is inferred — the post-fix build produced 75 pages and the change adds exactly one docs page.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: repro-check, used to grade `claim-draft.md` and `repro-draft.md` against the five-check rubric for issue #1272
+- What it produced: first run returned **reject** on the steps check — the original steps ran `git log` mid-sequence (revealing the fix commit already in history) then `git checkout main` (landing on the branch that includes the fix), so a stranger would see `metabase.mdx` present, contradicting the directory listing. Second run returned **accept** on all five checks after restructuring.
+- Difficulties: the original steps self-contradicted: showing the fix commit in `git log` and then checking out `main` meant the file would be present, not absent, when the listing ran. The fix required rethinking the step order, not just patching one line.
+- What changed: replaced `git checkout main` with a fresh clone + `git checkout 16446203e` before any path check; moved the `git log` fix-commit lookup into a separate "historical evidence" section so it cannot contaminate the reproduction sequence.
 
 ---
 
@@ -162,29 +184,29 @@ and how you solved them, or that none came up.]
 
 **Analysis**
 
-[Your analysis of the root cause: what is causing the issue, traced
-to the files and functions involved.]
+The root cause is a documentation omission confirmed by the pre-fix reproduction: at commit `16446203e`, `packages/docs/src/content/docs/connectors/` contains 33 `.mdx` pages but no `metabase.mdx`. Metabase is implemented in the external `nimbus-mcp-servers` repository and bundled into the main gateway, and `connector-secrets-manifest.ts` declares `metabase.url` and `metabase.api_key`. The external connector source exports `metabase_get`, `metabase_list`, and `metabase_search`; its manifest declares `hitlRequired: []`. The maintainer directs that this connector use `nimbus vault set`, not `nimbus connector auth metabase`.
 
 **Proposed Solution**
 
-[High-level description of your fix approach, and what you are
-deliberately NOT changing.]
+Add one Metabase `.mdx` connector page using the established page structure: frontmatter, description, indexed item type, `nimbus vault set` authentication commands and Vault keys, read-tools table, write-tools note, and see-also links. I will verify every claim against the issue's named source files before adding it. I will not change connector code, sync behavior, secrets handling, the docs navigation, or any unrelated documentation.
 
 **Implementation Plan**
 
-1. [Modify file X to do Y]
-2. [Add or change Z]
-3. [Update tests]
+1. Wait for the maintainer to assign the issue before starting the page change.
+2. Create `packages/docs/src/content/docs/connectors/metabase.mdx` in the Nimbus clone.
+3. Derive the indexed item type and setup text from `nimbus-mcp-servers/connectors/metabase/README.md`; for this issue, document `metabase:dashboard` only.
+4. Derive the three registered tools and `hitlRequired: []` from `nimbus-mcp-servers/connectors/metabase/src/tools.ts` and `nimbus.extension.json`.
+5. Document `nimbus vault set metabase.url <url>` and `nimbus vault set metabase.api_key <key>`, plus the two Vault keys, rather than `nimbus connector auth metabase`.
+6. On Node >= 22.12 with Bun available, run `bun run docs:build` and confirm the page exists at `/connectors/metabase/`, the build succeeds, and no tool or item type is documented without source evidence.
 
-[Record deviations here as they happen: what changed mid-build and
-why. A recorded deviation is honest work; silent drift is not.]
+[Record deviations here as they happen: what changed mid-build and why.]
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: plan-check, used to grade `plan.md` and `plan-comment.md` against issue #1272 with the skill's scope, rubric, and procedure.
+- What it produced: The revised package received a final **accept** verdict: all required checks—diagnosis-grounded, scope-bounded, executable, test-decisive, and thread-convention—passed.
+- Difficulties: The first pass rejected an incorrect `nimbus connector auth metabase` command and found stale or unsupported item-type details; the installed grader also initially needed explicit access to its skill files.
+- What changed: Replaced OAuth-style setup with the maintainer-directed `nimbus vault set` commands, limited the documented item type to `metabase:dashboard`, added the assignment wait and Node >= 22.12 build requirement, and kept the scope at one new `.mdx` file.
 
 ---
 
