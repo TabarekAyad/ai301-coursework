@@ -1,4 +1,4 @@
-# Contribution: Update browserlist
+# Contribution: Docs site: add a connector page for Metabase
 
 Path: `beat-2-contribution/contribution-story.md`
 
@@ -10,7 +10,7 @@ files and no evidence uploads are part of Assignment 5.
 **Contribution Number:** [1]
 **Student:** Tabarek Ayad Al-Mkhebir
 **GitHub Username:** TabarekAyad
-**Issue:** https://github.com/HHS/simpler-grants-gov/issues/5289
+**Issue:** https://github.com/nimbus-agent/Nimbus/issues/1272
 **Pull Request:** [GitHub PR link, once opened]
 
 One repository, built across units 5 to 8, telling the whole story of your real
@@ -76,15 +76,25 @@ drafted, what you did with the draft.]
 
 ## Why I Chose This Issue
 
-My issue-scout search ran two passes before I had a claimable pick. The first full scan returned five rejects: three sktime issues each already had an open pull request, a cognee issue was an empty placeholder submission, and a zarr-python issue had been open for eight years with an unresolved design debate over SI vs. IEC units. After that scan I updated the search strategy to exclude sktime (every low-comment issue had an open PR within hours of being filed), drop issue bodies under 100 characters, and prefer repositories in the 1,000–10,000 star range. I then directly graded HHS/simpler-grants-gov #5289, “Update browserlist.” The scout gave it a verdict of **accept** and a difficulty of **straightforward**: the task is a single command (`npx update-browserslist-db@latest`) with three explicit acceptance criteria checkboxes, zero assignees, zero linked PRs, and zero comments. The repo's CONTRIBUTING.md explicitly states AI assistance is permitted.
+My issue-scout search ran three passes before I landed on this issue. The first full scan returned five rejects: three sktime issues each already had an open pull request within hours of being filed, a cognee issue was an empty placeholder submission, and a zarr-python issue had been open for eight years with an unresolved design debate over SI vs. IEC units. After that scan I updated the search strategy to exclude sktime, drop issue bodies under 100 characters, and prefer repositories in the 1,000–10,000 star range. A second direct-URL grade accepted HHS/simpler-grants-gov #5289 and Altinn/dialogporten #2427, but I ran a third pass with eight URLs to compare more options before committing.
 
-I chose this issue because it is a clean, bounded first contribution with no ambiguity about scope or claim status. The fix is small enough that I can get the full contribution workflow — clone, branch, build, test, PR — right on a first attempt without getting lost in a large subsystem. I want to learn how a government-stack open-source project's CI is wired and what a merged PR looks like from start to finish. The scout was useful but needed two rounds: the first scan produced nothing claimable and the old scope-bounded check was stricter than real-repo work warrants. The Unit 6 patch replaced scope-bounded with scope-feasible, which treats open edges as a difficulty note instead of a rejection; the direct grading in the second pass worked cleanly. **Claim comment:** https://github.com/HHS/simpler-grants-gov/issues/5289#issuecomment-7249469245
+In Scan 3 I graded HHS/simpler-grants-gov #5289, nimbus-agent/Nimbus #1261 #1263 #1264 #1271 #1272, agntcy/coffeeAgntcy #585, and Altinn/dialogporten #2427. The scout accepted six and rejected two: coffeeAgntcy #585 failed scope-feasible (the author had no complete proposal) and Altinn #2427 also failed scope-feasible under the patched rubric (implementation TBD, blank acceptance criteria). Altinn had accepted in Scan 2 — it flipped to reject in Scan 3 because scope-bounded had been replaced with scope-feasible between the two runs, and that check caught the blank acceptance criteria the old one missed.
+
+For nimbus-agent/Nimbus #1272 (“Docs site: add a connector page for Metabase”), the scout returned **accept** with a difficulty of **moderate**: the source files live in an external repository (nimbus-agent/nimbus-mcp-servers), which means I need to read across two repos to derive every claim, but the connector itself is the simplest of the five Nimbus issues I graded — three read-only tools, no HITL-gated write tools, and two vault keys.
+
+I chose this over HHS #5289 because it aligns more directly with my background. I work with data and analytics tools, and Metabase is a BI platform I have context for. The contribution is a documentation page, so there is no TypeScript or gateway code to navigate on a first contribution — just reading the connector source carefully and writing an accurate .mdx file. That bounded scope is what I want on a first real PR: a task I can complete fully without needing to understand the whole codebase.
+
+What I hope to learn: how a maintainer-assigned open-source contribution moves from a claim comment to a merged PR, how the Astro Starlight docs stack is structured, and what accurate source-of-truth documentation looks like for an MCP connector.
+
+Honest assessment of the scout: it needed three scans and a rubric patch to find this issue. The first scan returned nothing claimable because the strategy hit sktime, which is too high-velocity for a “fewest comments” ranking signal. The rubric patch — scope-feasible replacing scope-bounded — was necessary because the original check rejected most real issues by treating any open edge as a failure. After both fixes the scout worked well: it surfaced a clean set of Nimbus connector-docs issues and graded them consistently.
+
+**Claim comment:** https://github.com/nimbus-agent/Nimbus/issues/1272#issuecomment-7262327791
 
 **Toolkit**
 
-- Tool: issue-scout, using my configured search strategy and rubric; I ran a full scan (Scan 1) and then directly graded HHS/simpler-grants-gov #5289 by URL (Scan 2).
-- What it produced: Scan 1 returned five rejects — three sktime issues had open PRs, one cognee issue was an empty placeholder, one zarr-python issue had an eight-year design debate. Scan 2 accepted #5289 with verdict accept and difficulty straightforward.
-- Difficulties: Scan 1 found no claimable issue; sktime is claimed too fast for a “fewest comments” strategy. The earlier scope-bounded check rejected issues with any open edge, which is too strict for the wild.
+- Tool: issue-scout, using my configured search strategy and rubric; I ran a full scan (Scan 1), then two direct-URL grading passes (Scan 2: 2 URLs; Scan 3: 8 URLs).
+- What it produced: Scan 1 returned five rejects — three sktime issues had open PRs, one cognee issue was an empty placeholder, one zarr-python issue had an eight-year design debate. Scan 3 accepted six issues including nimbus-agent/Nimbus #1272 with verdict accept and difficulty moderate.
+- Difficulties: Scan 1 found nothing claimable; sktime is too high-velocity for a “fewest comments” strategy. The original scope-bounded check rejected issues with any open edge, which is too strict for the wild. Altinn flipped from accept to reject after the rubric patch, showing the old check was letting through issues with blank acceptance criteria.
 - What changed: updated the search strategy to exclude sktime, filter short issue bodies, and prefer mid-tier repos. Applied the Unit 6 scope patch on 2026-11-28: replaced scope-bounded with scope-feasible and added the difficulty-note section to the rubric.
 
 ---
