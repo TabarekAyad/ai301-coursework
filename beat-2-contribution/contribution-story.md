@@ -58,9 +58,9 @@ one in the week it belongs to.
 
 I configured issue-scout's search strategy and rubric, then used it to scan and grade candidate issues. The initial scan returned five rejects, including issues with open pull requests, an empty placeholder, and a long-running design debate; direct grading later accepted one pick and rejected two for scope or unclear claim status. I updated the search strategy to exclude sktime, filter out issue descriptions under 100 characters, and prefer repositories with 1,000–10,000 stars; I left the rubric unchanged because its checks were consistent with the evidence.
 
-**Unit 6: Installed the voice guard and updated skills for real-repo work.**
+**Unit 6: Installed the voice guard, posted the claim comment, and wrote the repo memory file.**
 
-Installed the voice-guard hook and moved the voice guide to its canonical home; replaced repro-check's and plan-check's sandbox scopes with the wild-repo scopes; applied the Unit 6 scope patch to the rubric. The claim comment I posted through Claude Code was blocked three times because the claude CLI was not on PATH for the hook; fixing the path let the fourth attempt pass. The repo-memory file (CLAUDE.local.md) is not yet created because the target repo is not yet cloned; that is Unit 7's first step.
+Installed the voice-guard hook and voice guide, replaced repro-check's and plan-check's sandbox scopes with wild-repo scopes, and applied the scope-feasible rubric patch. Two things broke during the claim comment: the first posting sent the old HHS draft to the Metabase issue because the file hadn't been updated yet, requiring a delete and rewrite; repro-check then rejected the corrected draft for promising the outcome ("I'll follow up once it builds cleanly") rather than the next step, so I removed the outcome clause before it passed. I created CLAUDE.local.md in the Nimbus fork with the 9-section .mdx page pattern derived from existing connector pages, Vault key locations, build commands, and CLA requirements, then excluded it from git via `.git/info/exclude`.
 
 **Unit 7: [one line on the tool work]**
 
