@@ -1,4 +1,4 @@
-# Contribution: Transcription API (/v1/audio/transcriptions) for whisper
+# Contribution: Update browserlist
 
 Path: `beat-2-contribution/contribution-story.md`
 
@@ -8,9 +8,9 @@ format criteria grade exactly that. Your course repo link is the whole submissio
 files and no evidence uploads are part of Assignment 5.
 
 **Contribution Number:** [1]
-**Student:** Tabarek Ayad
+**Student:** Tabarek Ayad Al-Mkhebir
 **GitHub Username:** TabarekAyad
-**Issue:** https://github.com/vllm-project/production-stack/issues/410
+**Issue:** https://github.com/HHS/simpler-grants-gov/issues/5289
 **Pull Request:** [GitHub PR link, once opened]
 
 One repository, built across units 5 to 8, telling the whole story of your real
@@ -58,11 +58,9 @@ one in the week it belongs to.
 
 I configured issue-scout's search strategy and rubric, then used it to scan and grade candidate issues. The initial scan returned five rejects, including issues with open pull requests, an empty placeholder, and a long-running design debate; direct grading later accepted one pick and rejected two for scope or unclear claim status. I updated the search strategy to exclude sktime, filter out issue descriptions under 100 characters, and prefer repositories with 1,000–10,000 stars; I left the rubric unchanged because its checks were consistent with the evidence.
 
-**Unit 6: [one line on the tool work]**
+**Unit 6: Installed the voice guard and updated skills for real-repo work.**
 
-[2-4 sentences: the voice-guard, the repo-memory file. What broke or
-fell short, and what changed because of it. "Nothing broke" counts when
-it is true - say how you know.]
+Installed the voice-guard hook and moved the voice guide to its canonical home; replaced repro-check's and plan-check's sandbox scopes with the wild-repo scopes; applied the Unit 6 scope patch to the rubric. The claim comment I posted through Claude Code was blocked three times because the claude CLI was not on PATH for the hook; fixing the path let the fourth attempt pass. The repo-memory file (CLAUDE.local.md) is not yet created because the target repo is not yet cloned; that is Unit 7's first step.
 
 **Unit 7: [one line on the tool work]**
 
@@ -78,16 +76,16 @@ drafted, what you did with the draft.]
 
 ## Why I Chose This Issue
 
-My issue-scout search surfaced five rejects, including issues with open pull requests, an empty placeholder, and a long-running design debate, so that scan did not give me a claimable pick. I then directly graded three candidates: production-stack #410, production-stack #667, and aibrix #3100. The scout accepted #410 and rejected #667 because active work made its claim status unclear, and #3100 because it was an umbrella call for testing. Issue #410 asks for one POST transcription route in `main_router.py` that proxies to vLLM with httpx. My scout's read-out called it **moderate** difficulty, an inference based on the FastAPI route and async proxy; the grading JSON itself did not contain a difficulty label. The scout also treated two 2025 claim comments as stale because there was no maintainer acknowledgment or linked PR, so I will verify the current claim status before starting work.
+My issue-scout search ran two passes before I had a claimable pick. The first full scan returned five rejects: three sktime issues each already had an open pull request, a cognee issue was an empty placeholder submission, and a zarr-python issue had been open for eight years with an unresolved design debate over SI vs. IEC units. After that scan I updated the search strategy to exclude sktime (every low-comment issue had an open PR within hours of being filed), drop issue bodies under 100 characters, and prefer repositories in the 1,000–10,000 star range. I then directly graded HHS/simpler-grants-gov #5289, “Update browserlist.” The scout gave it a verdict of **accept** and a difficulty of **straightforward**: the task is a single command (`npx update-browserslist-db@latest`) with three explicit acceptance criteria checkboxes, zero assignees, zero linked PRs, and zero comments. The repo's CONTRIBUTING.md explicitly states AI assistance is permitted.
 
-I chose this issue because it is a concrete Python/FastAPI task in an actively maintained AI serving project, and the maintainer marked it good first issue. It fits my interest in backend work and builds on the API and documentation work I have already done; I want to learn how an upload endpoint and asynchronous HTTP proxy fit into a serving stack, and how to validate that behavior end to end. The scout was useful for making its evidence visible, but the first wild scan found no viable issue and its old scope check treated open design edges as rejection reasons. The Unit 6 patch changes scope into a floor for whether an issue is one identifiable piece of work, then reports open edges as difficulty instead. The direct grading also inferred moderate difficulty without actually printing that note, and its “stale claim” judgment is a point I need to recheck on GitHub. **Claim comment link:** claim pending — 2026-11-28.
+I chose this issue because it is a clean, bounded first contribution with no ambiguity about scope or claim status. The fix is small enough that I can get the full contribution workflow — clone, branch, build, test, PR — right on a first attempt without getting lost in a large subsystem. I want to learn how a government-stack open-source project's CI is wired and what a merged PR looks like from start to finish. The scout was useful but needed two rounds: the first scan produced nothing claimable and the old scope-bounded check was stricter than real-repo work warrants. The Unit 6 patch replaced scope-bounded with scope-feasible, which treats open edges as a difficulty note instead of a rejection; the direct grading in the second pass worked cleanly. **Claim comment:** https://github.com/HHS/simpler-grants-gov/issues/5289#issuecomment-7249469245
 
 **Toolkit**
 
-- Tool: issue-scout, using my configured search strategy and rubric; I ran a wild search, then directly graded three candidate URLs.
-- What it produced: the search returned five rejects. Direct grading accepted production-stack #410, rejected #667 for unclear active claim signals, and rejected aibrix #3100 as an umbrella. The summary called #410 moderate difficulty, inferred from the route and async proxy; the JSON verdict did not include a difficulty note.
-- Difficulties: the search produced no claimable result, the earlier `scope-bounded` check was too strict about open edges, and the tool inferred a difficulty label without emitting it in the structured result. The stale-claim assessment for #410 also needs a fresh check before work begins.
-- What changed: on 2026-11-28 I applied the Unit 6 scope patch in `tools/issue-select/rubric.md`: replaced `scope-bounded` with `scope-feasible`, so only work without one identifiable piece fails; open edges, “etc.”, and multi-file work now affect the difficulty note, not the verdict. I added the required difficulty-note guidance and recorded the distinction here. I would also make the read-out clearly label inferred difficulty and recheck claim evidence at claim time.
+- Tool: issue-scout, using my configured search strategy and rubric; I ran a full scan (Scan 1) and then directly graded HHS/simpler-grants-gov #5289 by URL (Scan 2).
+- What it produced: Scan 1 returned five rejects — three sktime issues had open PRs, one cognee issue was an empty placeholder, one zarr-python issue had an eight-year design debate. Scan 2 accepted #5289 with verdict accept and difficulty straightforward.
+- Difficulties: Scan 1 found no claimable issue; sktime is claimed too fast for a “fewest comments” strategy. The earlier scope-bounded check rejected issues with any open edge, which is too strict for the wild.
+- What changed: updated the search strategy to exclude sktime, filter short issue bodies, and prefer mid-tier repos. Applied the Unit 6 scope patch on 2026-11-28: replaced scope-bounded with scope-feasible and added the difficulty-note section to the rubric.
 
 ---
 
