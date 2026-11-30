@@ -11,7 +11,7 @@ files and no evidence uploads are part of Assignment 5.
 **Student:** Tabarek Ayad Al-Mkhebir
 **GitHub Username:** TabarekAyad
 **Issue:** https://github.com/nimbus-agent/Nimbus/issues/1272
-**Pull Request:** [GitHub PR link, once opened]
+**Pull Request:** https://github.com/nimbus-agent/Nimbus/pull/2232
 
 One repository, built across units 5 to 8, telling the whole story of your real
 contribution. Fill it as you work, not at the end — the sections below ask for evidence that
@@ -62,10 +62,9 @@ I configured issue-scout's search strategy and rubric, then used it to scan and 
 
 Installed the voice-guard hook and voice guide, replaced repro-check's and plan-check's sandbox scopes with wild-repo scopes, and applied the scope-feasible rubric patch. Two things broke during the claim comment: the first posting sent the old HHS draft to the Metabase issue because the file hadn't been updated yet, requiring a delete and rewrite; repro-check then rejected the corrected draft for promising the outcome ("I'll follow up once it builds cleanly") rather than the next step, so I removed the outcome clause before it passed. I created CLAUDE.local.md in the Nimbus fork with the 9-section .mdx page pattern derived from existing connector pages, Vault key locations, build commands, and CLA requirements, then excluded it from git via `.git/info/exclude`.
 
-**Unit 7: [one line on the tool work]**
+**Unit 7: Installed the ship-gate hook and ran it on the fix branch before opening PR #2232.**
 
-[2-4 sentences: the ship-gate and your gate manifest. What it produced
-on your real branch, what fought you, what changed because of it.]
+The gate caught two issues missed by manual testing: `bun` not on PATH required rewriting both manifest commands to use the full binary path (`%USERPROFILE%\.bun\bin\bun.exe`), and pr-precheck flagged two unsourced claims CoPilot had added to `metabase.mdx` — a "no universal SaaS host" note and an API key navigation path not present in the named source files. After removing those two sentences, the gate returned PASS on all four pr-precheck checks (plan-fidelity, test-decisive, diff-reviewable, standards-met). The ship-gate hook fires from the Claude Code session's starting directory, not the clone, so the PR was opened via `gh pr create` directly from a terminal inside the Nimbus clone.
 
 **Unit 8: [one line on the tool work]**
 
@@ -215,7 +214,7 @@ Add one Metabase `.mdx` connector page using the established page structure: fro
 
 **Before fix** (pre-fix commit `16446203e`, fresh temporary clone): `Test-Path .\packages\docs\src\content\docs\connectors\metabase.mdx` returns `False`; directory listing shows 33 connector pages with no `metabase.mdx`.
 
-**After fix** (branch `docs/metabase-connector-page`, commit `d145db389`): `Test-Path` returns `True`; `metabase.mdx` appears in the listing; 34 connector pages.
+**After fix** (branch `docs/metabase-connector-page`, commit `97cf492b1`): `Test-Path` returns `True`; `metabase.mdx` appears in the listing; 34 connector pages.
 
 **`bun run docs:build`:** 75 pages built (74 pre-fix + 1 for Metabase), 0 errors, 0 warnings, all internal links valid, `/connectors/metabase/index.html` present. Exit code 0.
 
@@ -249,27 +248,22 @@ Created the `docs/metabase-connector-page` branch in the Nimbus fork (`docs/shor
 
 ## Pull Request
 
-**PR Link:** [GitHub PR URL when opened]
+**PR Link:** https://github.com/nimbus-agent/Nimbus/pull/2232
 
-**PR Description:** [what the PR says; much of the content above
-adapts into it]
+**PR Description:** Adds `packages/docs/src/content/docs/connectors/metabase.mdx` — the missing connector page for Metabase. The connector exists in `nimbus-mcp-servers` with three read-only tools and two Vault keys but had no corresponding docs page. Documents `nimbus vault set` authentication (not `nimbus connector auth metabase`, which the issue notes does not work for this connector), the three read tools (`metabase_list`, `metabase_get`, `metabase_search`), no write tools, and the `x-api-key` header detail sourced from `tools.ts`. All claims traced to named source files. Closes #1272.
 
 **Maintainer Feedback:**
 
-- [Date]: [feedback received, or "none yet"; silence is a normal
-  state and costs you nothing]
-- [Date]: [how you addressed it]
+- 2026-11-30: None yet — PR opened, CLA signed, CI awaiting maintainer approval for first run.
 
-**Status:** [Awaiting review / Iterating / Merged / Closed. The
-status is a fact you record, never a grade: the PR is graded as
-opened.]
+**Status:** Awaiting review
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: ship-gate (`python check_gate.py --branch --title "..." --body-file pr_draft.md`), run by hand from inside the Nimbus clone on `docs/metabase-connector-page`
+- What it produced: PASS on the third run — `docs:build` (40s) and `typecheck` (84s) both green; pr-precheck accepted on all four checks (plan-fidelity, test-decisive, diff-reviewable, standards-met)
+- Difficulties: First run stopped because `bun` is not on the system PATH — the gate runs commands in a fresh cmd.exe shell where `bun` is not found. Second run stopped on pr-precheck plan-fidelity: two unsourced claims CoPilot added to `metabase.mdx` (a "no universal SaaS host" note and an API key navigation path) were not in the named source files and not recorded in `plan.md` Deviations. The gate hook can't fire correctly from a Claude Code session that started outside the Nimbus clone, so `gh pr create` was run directly from a terminal inside the clone.
+- What changed: rewrote both must-pass manifest commands to use the full bun binary path (`%USERPROFILE%\.bun\bin\bun.exe`); replaced `Fast preflight` with `Typecheck` as the second must-pass check and moved `Fast preflight` to the excluded table; removed the two unsourced sentences from `metabase.mdx` and committed the cleanup.
 
 ---
 
