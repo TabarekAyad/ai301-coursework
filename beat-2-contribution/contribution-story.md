@@ -192,12 +192,13 @@ Add one Metabase `.mdx` connector page using the established page structure: fro
 
 **Implementation Plan**
 
-1. Wait for the maintainer to assign the issue before starting the page change.
-2. Create `packages/docs/src/content/docs/connectors/metabase.mdx` in the Nimbus clone.
-3. Derive the indexed item type and setup text from `nimbus-mcp-servers/connectors/metabase/README.md`; for this issue, document `metabase:dashboard` only.
-4. Derive the three registered tools and `hitlRequired: []` from `nimbus-mcp-servers/connectors/metabase/src/tools.ts` and `nimbus.extension.json`.
-5. Document `nimbus vault set metabase.url <url>` and `nimbus vault set metabase.api_key <key>`, plus the two Vault keys, rather than `nimbus connector auth metabase`.
-6. On Node >= 22.12 with Bun available, run `bun run docs:build` and confirm the page exists at `/connectors/metabase/`, the build succeeds, and no tool or item type is documented without source evidence.
+1. Create `packages/docs/src/content/docs/connectors/metabase.mdx` in the Nimbus clone on `docs/1272-metabase-connector-page`.
+2. Derive the indexed item type and setup text from `nimbus-mcp-servers/connectors/metabase/README.md`; for this issue, document `metabase:dashboard` only.
+3. Derive the three registered tools and `hitlRequired: []` from `nimbus-mcp-servers/connectors/metabase/src/tools.ts` and `nimbus.extension.json`.
+4. Document `nimbus vault set metabase.url <url>` and `nimbus vault set metabase.api_key <key>`, plus the two Vault keys, rather than `nimbus connector auth metabase`.
+5. On Node >= 22.12 with Bun available, run `bun run docs:build` and confirm the page exists at `/connectors/metabase/`, the build succeeds, and no tool or item type is documented without source evidence.
+
+**Deviation:** Proceeding before assignment at the user's direction. This overrides the plan's original assignment wait.
 
 [Record deviations here as they happen: what changed mid-build and why.]
 
@@ -212,39 +213,31 @@ Add one Metabase `.mdx` connector page using the established page structure: fro
 
 ## Testing Strategy
 
-[What observable checks prove the fix: your reproduction steps re-run
-against the built change (before and after), and the repo's own test
-suite or checks with the outcome shown. "Tests pass" with nothing
-observable named is not a strategy.]
+Re-run the pre-fix reproduction against the built change: `metabase.mdx` should now exist in `packages/docs/src/content/docs/connectors/`, and `bun run docs:build` should succeed on Node >= 22.12. The post-fix observable is `/connectors/metabase/index.html` in the static build and a Pagefind build report of 75 HTML pages. The build should report zero Astro errors, zero warnings, and zero hints, with all internal links valid.
+
+No new automated test is needed for this docs-only change. The docs build is the repository's focused verification for page rendering and internal-link correctness.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Astro/Starlight docs build and generated-route inspection
+- What it produced: `bun run docs:build` completed with zero Astro errors, warnings, or hints; all internal links were valid; `/connectors/metabase/index.html` was generated; Pagefind found 75 HTML pages.
+- Difficulties: Bun was restored from `C:\Users\tabar\.bun\bin\bun.exe` because it was initially absent from the PowerShell PATH.
+- What changed: dependency restoration was required before the build; no source test changes were needed because this fix only adds documentation.
 
 ---
 
 ## Implementation Notes
 
-[A running log, added to as you work. Date each entry. What you
-built, decisions you made when you made them, wrong turns included.]
+**2026-11-29**
 
-**[Date]**
-
-[Entry]
-
-**[Date]**
-
-[Entry]
+Created the `docs/1272-metabase-connector-page` branch in the pinned Nimbus clone. Added `packages/docs/src/content/docs/connectors/metabase.mdx` using the repository's existing connector-page structure and the issue's source of truth. Documented `metabase:dashboard`, the `nimbus vault set` commands for `metabase.url` and `metabase.api_key`, the three read-only tools, and the absence of write tools. No implementation code or navigation files were changed.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: source inspection, branch workflow, and the Astro/Starlight docs build
+- What it produced: one branch with one docs page and one plan file, plus a dated implementation record and a successful build route.
+- Difficulties: the temporary clone initially lacked node_modules, and Bun was not on the inherited PATH.
+- What changed: dependencies were restored, the plan was updated to remove the assignment wait, and the implementation progress was recorded without changing unrelated code.
 
 ---
 
