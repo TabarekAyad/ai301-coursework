@@ -203,10 +203,10 @@ Add one Metabase `.mdx` connector page using the established page structure: fro
 
 **Toolkit**
 
-- Tool: plan-check, used to grade `plan.md` and `plan-comment.md` against issue #1272 with the skill's scope, rubric, and procedure.
-- What it produced: The revised package received a final **accept** verdict: all required checks—diagnosis-grounded, scope-bounded, executable, test-decisive, and thread-convention—passed.
-- Difficulties: The first pass rejected an incorrect `nimbus connector auth metabase` command and found stale or unsupported item-type details; the installed grader also initially needed explicit access to its skill files.
-- What changed: Replaced OAuth-style setup with the maintainer-directed `nimbus vault set` commands, limited the documented item type to `metabase:dashboard`, added the assignment wait and Node >= 22.12 build requirement, and kept the scope at one new `.mdx` file.
+- Tool: plan-check, used to grade `plan.md` and `plan-comment.md` for issue #1272
+- What it produced: accept on the first run — all five checks passed (diagnosis-grounded, scope-bounded, executable, test-decisive, thread-convention)
+- Difficulties: the grader flagged three non-blocking issues in plan-comment.md: "Thanks for the assignment" was false (issue still unassigned), "no write tools" was missing from the section list, and README.md was absent from the source file list
+- What changed: revised plan-comment.md to remove the false assignment claim, add the no-write-tools note, and add README.md to the source list
 
 ---
 
