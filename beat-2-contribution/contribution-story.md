@@ -66,10 +66,9 @@ Installed the voice-guard hook and voice guide, replaced repro-check's and plan-
 
 The gate caught two issues missed by manual testing: `bun` not on PATH required rewriting both manifest commands to use the full binary path (`%USERPROFILE%\.bun\bin\bun.exe`), and pr-precheck flagged two unsourced claims CoPilot had added to `metabase.mdx` — a "no universal SaaS host" note and an API key navigation path not present in the named source files. After removing those two sentences, the gate returned PASS on all four pr-precheck checks (plan-fidelity, test-decisive, diff-reviewable, standards-met). The ship-gate hook fires from the Claude Code session's starting directory, not the clone, so the PR was opened via `gh pr create` directly from a terminal inside the Nimbus clone.
 
-**Unit 8: [one line on the tool work]**
+**Unit 8: Installed the PR monitor, wrote the playbook, and ran it on PR #2232.**
 
-[2-4 sentences: the PR-monitor and your playbook. What it read, what it
-drafted, what you did with the draft.]
+The monitor read the PR thread (3 comments: CodeRabbit skip notice, CLA bot confirmation, and my CLA signature) and drafted a wait note — send nothing, because no maintainer feedback had arrived. I did not post anything, which matched the draft. The monitor's state label was `FEEDBACK-IN`, a false positive caused by counting bot comments and my own CLA signature as feedback; the monitor flagged this itself in the draft's notes. The draft also noted possible checklist wording improvements in the PR description (the typecheck row says "passes as part of `preflight:fast`" but `preflight:fast` did not pass as a whole), which I left for the next revision if a reviewer raises it.
 
 ---
 
