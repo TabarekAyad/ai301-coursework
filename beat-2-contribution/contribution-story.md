@@ -198,7 +198,7 @@ Add one Metabase `.mdx` connector page using the established page structure: fro
 
 **Deviation:** Proceeding before assignment at the user's direction. This overrides the plan's original assignment wait.
 
-[Record deviations here as they happen: what changed mid-build and why.]
+**Deviation (2026-11-29):** The page as built uses branch `docs/metabase-connector-page` (not `docs/1272-metabase-connector-page` as planned); CONTRIBUTING.md's branch-naming convention is `docs/short-description` without an issue number. The x-api-key header detail from `tools.ts` was added and recorded in `plan.md`'s Deviations section. Two unsourced sentences CoPilot added ("no universal SaaS host" and an API key navigation path) were removed before the PR was opened.
 
 **Toolkit**
 
@@ -270,25 +270,21 @@ Created the `docs/metabase-connector-page` branch in the Nimbus fork (`docs/shor
 
 **Technical Skills Gained**
 
-[What you learned technically, named concretely.]
+Reading connector source facts across two repos (`nimbus-mcp-servers` and the main gateway) to write a fully sourced documentation page. Using the Astro/Starlight docs build (`bun run docs:build`) to verify that a new `.mdx` page builds, all internal links validate, and the page appears in the site's pagefind index. Setting up a ship-gate manifest for a Windows environment where the tool (`bun`) is not on the system PATH, requiring full binary paths in manifest commands. Using `gh repo set-default` to open a fork PR against the upstream repository. Understanding the Nimbus CLA-by-comment flow and Conventional Commits PR title format enforced by CI.
 
 **Challenges Overcome**
 
-[What was hard and how you solved it; point at the real events, the
-Toolkit blocks above are full of them.]
+The hardest problem was the ship-gate hook firing from the Claude Code session's starting directory instead of the Nimbus clone. Because this session started in a different folder, every `gh pr create` via the hook failed immediately with "not inside a git clone" before reaching GitHub. The fix was to run `gh pr create` directly from a terminal inside the clone after running the gate manually with `--branch`. A second problem: CoPilot added two sentences to `metabase.mdx` ("Metabase has no universal SaaS host" and an API key navigation path) that weren't in the named source files. The ship-gate's pr-precheck caught them on the second run as a plan-fidelity failure; removing them and committing the cleanup let the third run pass. A third problem: PowerShell 5.1's default cp1252 encoding corrupted the em dashes in `pr_draft.md` when it was read and rewritten without an explicit encoding flag; fixed by using `[System.IO.File]::WriteAllText` with an explicit UTF-8 encoding.
 
 **What I'd Do Differently Next Time**
 
-[Reflection on your process.]
+Start Claude Code from inside the target repo's clone so the ship-gate hook's cwd matches the branch from the first run, avoiding the workaround of running `gh pr create` directly from a terminal. Review AI-generated additions to source files against the named source files before running the ship-gate, rather than relying on the pr-precheck to catch unsourced claims. Add `bun` to the system PATH permanently to avoid the full-binary-path workaround in ship-manifest.md commands.
 
 ---
 
 ## Resources Used
 
-[What actually helped, not a reading list. List things this story
-already shows you using: the doc you followed to set the environment
-up, the thread that explained the bug, the person who answered you.
-One real entry beats ten plausible ones.]
-
-- [Link to documentation that helped]
-- [Discussion, issue, or post that helped]
+- [nimbus-agent/Nimbus CONTRIBUTING.md](https://github.com/nimbus-agent/Nimbus/blob/main/docs/CONTRIBUTING.md) — branch naming convention, CLA process, PR title format, and the `bun run docs:build` gate for connector pages
+- [nimbus-agent/Nimbus issue #1272](https://github.com/nimbus-agent/Nimbus/issues/1272) — maintainer direction to use `nimbus vault set` rather than `nimbus connector auth metabase`, and the named source files to derive claims from
+- `nimbus-mcp-servers/connectors/metabase/src/tools.ts` — tool names, descriptions, and the `x-api-key` header detail not mentioned in any other source
+- `packages/gateway/src/connectors/connector-secrets-manifest.ts` — the two Vault key names (`metabase.url`, `metabase.api_key`)
