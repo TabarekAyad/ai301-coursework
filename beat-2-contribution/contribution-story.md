@@ -213,16 +213,22 @@ Add one Metabase `.mdx` connector page using the established page structure: fro
 
 ## Testing Strategy
 
-Re-run the pre-fix reproduction against the built change: `metabase.mdx` should now exist in `packages/docs/src/content/docs/connectors/`, and `bun run docs:build` should succeed on Node >= 22.12. The post-fix observable is `/connectors/metabase/index.html` in the static build and a Pagefind build report of 75 HTML pages. The build should report zero Astro errors, zero warnings, and zero hints, with all internal links valid.
+**Before fix** (pre-fix commit `16446203e`, fresh temporary clone): `Test-Path .\packages\docs\src\content\docs\connectors\metabase.mdx` returns `False`; directory listing shows 33 connector pages with no `metabase.mdx`.
 
-No new automated test is needed for this docs-only change. The docs build is the repository's focused verification for page rendering and internal-link correctness.
+**After fix** (branch `docs/metabase-connector-page`, commit `d145db389`): `Test-Path` returns `True`; `metabase.mdx` appears in the listing; 34 connector pages.
+
+**`bun run docs:build`:** 75 pages built (74 pre-fix + 1 for Metabase), 0 errors, 0 warnings, all internal links valid, `/connectors/metabase/index.html` present. Exit code 0.
+
+**`bun run preflight:fast`:** `build:console` and `typecheck` pass. `typecheck:tests` fails with `bunx not found in $PATH` — identical failure on `main` before this branch; pre-existing environment issue unrelated to this docs-only change. Excluded in `ship-manifest.md` with a dated reason.
+
+No unit tests exist for `.mdx` files; `bun run docs:build` is the stated gate per CONTRIBUTING.md and `CLAUDE.local.md`. Full evidence in `test_evidence.md`.
 
 **Toolkit**
 
-- Tool: Astro/Starlight docs build and generated-route inspection
-- What it produced: `bun run docs:build` completed with zero Astro errors, warnings, or hints; all internal links were valid; `/connectors/metabase/index.html` was generated; Pagefind found 75 HTML pages.
-- Difficulties: Bun was restored from `C:\Users\tabar\.bun\bin\bun.exe` because it was initially absent from the PowerShell PATH.
-- What changed: dependency restoration was required before the build; no source test changes were needed because this fix only adds documentation.
+- Tool: manual reproduction steps (PowerShell) + `bun run docs:build` + `bun run preflight:fast`; evidence saved in `test_evidence.md`
+- What it produced: before/after directory listings confirming the missing page and its addition; docs build output showing 75 pages, 0 errors, all links valid, `/connectors/metabase/index.html` built
+- Difficulties: `bun` is not on the system PATH — called via full path `$env:USERPROFILE\.bun\bin\bun.exe`; `typecheck:tests` fails on `main` with `bunx not found in $PATH`, unrelated to this change
+- What changed: excluded `typecheck:tests` from `ship-manifest.md` with a dated reason; no changes to the fix itself
 
 ---
 
@@ -230,14 +236,14 @@ No new automated test is needed for this docs-only change. The docs build is the
 
 **2026-11-29**
 
-Created the `docs/1272-metabase-connector-page` branch in the pinned Nimbus clone. Added `packages/docs/src/content/docs/connectors/metabase.mdx` using the repository's existing connector-page structure and the issue's source of truth. Documented `metabase:dashboard`, the `nimbus vault set` commands for `metabase.url` and `metabase.api_key`, the three read-only tools, and the absence of write tools. No implementation code or navigation files were changed.
+Created the `docs/metabase-connector-page` branch in the Nimbus fork (`docs/short-description` pattern per CONTRIBUTING.md). Added `packages/docs/src/content/docs/connectors/metabase.mdx` using the repository's existing connector-page structure and the issue's source of truth. Documented `metabase:dashboard`, the `nimbus vault set` commands for `metabase.url` and `metabase.api_key`, the three read-only tools, and the absence of write tools. No implementation code or navigation files were changed.
 
 **Toolkit**
 
-- Tool: source inspection, branch workflow, and the Astro/Starlight docs build
-- What it produced: one branch with one docs page and one plan file, plus a dated implementation record and a successful build route.
-- Difficulties: the temporary clone initially lacked node_modules, and Bun was not on the inherited PATH.
-- What changed: dependencies were restored, the plan was updated to remove the assignment wait, and the implementation progress was recorded without changing unrelated code.
+- Tool: source inspection, branch workflow (`git switch -c docs/metabase-connector-page`), and the Astro/Starlight docs build
+- What it produced: one branch with one new `.mdx` file; docs build confirmed 75 pages with `/connectors/metabase/index.html` and all links valid
+- Difficulties: `bun` not on system PATH required calling it by full path; `typecheck:tests` fails on `main` due to `bunx` not in PATH — pre-existing, excluded from the manifest
+- What changed: added a `## Deviations` section to `plan.md` for the x-api-key header detail found in `tools.ts`; excluded `typecheck:tests` from `ship-manifest.md` with a dated reason
 
 ---
 
