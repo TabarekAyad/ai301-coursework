@@ -254,8 +254,12 @@ Created the `docs/metabase-connector-page` branch in the Nimbus fork (`docs/shor
 **Maintainer Feedback:**
 
 - 2026-11-30: None yet — PR opened, CLA signed, CI awaiting maintainer approval for first run.
+- 2026-12-07: The maintainer asafgolombek reviewed: asked to add `card` item type alongside `dashboard`, and add the sync endpoints/10-min interval; he pushed commit `fcdcf8d05` to the branch with those changes.
+- 2026-12-11: the maintainer asafgolombek asked to add a note that saved SQL from native questions is indexed, up to 16,384 characters, tracing it to `BODY_MAX_PROSE` in `metabase-card-mapping.ts`.
+- 2026-12-14: I applied the SQL note in commit `12cf6e5` and asked to re-enable auto-merge.
+- 2026-12-17: the maintainer asafgolombek approved, reran Dependency audit, re-enabled auto-merge; PR merged.
 
-**Status:** Awaiting review
+**Status:** Merged (2026-12-17)
 
 **Toolkit**
 
